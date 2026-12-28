@@ -426,6 +426,10 @@ fn bundled_lists_compile_and_pass_the_canaries() {
         "ubo-badware",
         "ubo-unbreak",
         "ubo-quick-fixes",
+        "ubo-annoyances",
+        "adguard-base",
+        "brave-firstparty",
+        "brave-unbreak",
         "anti-adblock",
         "hagezi-pro",
     ];

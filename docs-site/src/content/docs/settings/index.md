@@ -189,6 +189,10 @@ Use the search box at the top of the **Settings** tab in Maglev to jump directly
 | <span id="browser-list-ubo-badware">uBlock Origin badware</span> | Built in | Blocks sites known for scams and malware. Default: On. |
 | <span id="browser-list-ubo-unbreak">uBlock Origin unbreak</span> | Built in | Lets through what sites need so pages keep working. Default: On. |
 | <span id="browser-list-ubo-quick-fixes">uBlock Origin quick fixes</span> | Built in | Applies same-day fixes for sites that the other lists break. Default: On. |
+| <span id="browser-list-ubo-annoyances">uBlock Origin annoyances</span> | Built in | Hides floating and sticky ads, pop-overs and “allow notifications” prompts. Default: On. |
+| <span id="browser-list-adguard-base">AdGuard Base</span> | Built in | Blocks ads and ad walls with AdGuard's main list, alongside uBlock Origin's. Default: On. |
+| <span id="browser-list-brave-firstparty">Brave first-party</span> | Built in | Blocks ads a site serves from its own address, which other lists let through. Default: On. |
+| <span id="browser-list-brave-unbreak">Brave unbreak</span> | Built in | Lets through what sites need when the stricter lists break them. Default: On. |
 | <span id="browser-list-anti-adblock">Adblock Warning Removal List</span> | Built in | Turns off the “turn off your ad blocker” walls some sites show. Default: On. |
 | <span id="browser-list-maglev-fixes">Maglev fixes</span> | Built in | Catches sign-in pop-ups and open-in-app banners that other lists miss. Default: On. |
 | <span id="browser-list-hagezi-pro">HaGeZi Pro: trackers and telemetry</span> | Built in | Blocks tracking, telemetry and ad servers that DNS blockers catch. Default: On. |

@@ -36,6 +36,8 @@ data class FilterList(
  */
 object FilterCatalog {
     private const val UBO = "https://ublockorigin.github.io/uAssets/filters/"
+    private const val ADGUARD = "https://filters.adtidy.org/extension/ublock/filters/"
+    private const val BRAVE = "https://raw.githubusercontent.com/brave/adblock-lists/master/"
 
     val builtIn: List<FilterList> = listOf(
         FilterList("easylist", "https://easylist.to/easylist/easylist.txt", "standard", true, GitHubSource("easylist/easylist", "gh-pages", "easylist.txt"), 30_000),
@@ -45,6 +47,18 @@ object FilterCatalog {
         FilterList("ubo-badware", "${UBO}badware.txt", "standard", true, GitHubSource("uBlockOrigin/uAssets", "master", "filters/badware.txt"), 1_500),
         FilterList("ubo-unbreak", "${UBO}unbreak.txt", "standard", true, GitHubSource("uBlockOrigin/uAssets", "master", "filters/unbreak.txt"), 800),
         FilterList("ubo-quick-fixes", "${UBO}quick-fixes.txt", "standard", true, GitHubSource("uBlockOrigin/uAssets", "master", "filters/quick-fixes.txt"), 50),
+        // uBO's own Annoyances list (with its "others" include): pop-overs, sticky and floating ads, "allow notifications"
+        // prompts and newsletter walls. Not one of uBO's defaults, but the list uBO users add first for those.
+        FilterList("ubo-annoyances", "${UBO}annoyances.txt", "standard", true, GitHubSource("uBlockOrigin/uAssets", "master", "filters/annoyances.txt"), 1_400),
+        // AdGuard's main ad list in its uBlock Origin flavour (the build AdGuard makes for uBO, so the syntax is uBO's),
+        // without the EasyList part, since EasyList is on already. Never trusted. AdGuard's Mobile Ads and Popup Overlays
+        // lists come from uBO's catalog, switched on by default (DEFAULT_CATALOG_LISTS in utils/filters/uboCatalog.ts).
+        FilterList("adguard-base", "${ADGUARD}2_without_easylist.txt", "standard", true, GitHubSource("AdguardTeam/FiltersRegistry", "master", "platforms/extension/ublock/filters/2_without_easylist.txt"), 23_000),
+        // Brave Shields' own lists, written for adblock-rust, the engine Maglev runs. First-party blocks ads a site serves
+        // from its own domain (which domain lists can't touch); Unbreak holds Brave's exceptions for what the stricter
+        // lists break. Never trusted.
+        FilterList("brave-firstparty", "${BRAVE}brave-lists/brave-firstparty.txt", "standard", true, GitHubSource("brave/adblock-lists", "master", "brave-lists/brave-firstparty.txt"), 1_700),
+        FilterList("brave-unbreak", "${BRAVE}brave-unbreak.txt", "standard", true, GitHubSource("brave/adblock-lists", "master", "brave-unbreak.txt"), 360),
         // EasyList's Adblock Warning Removal List: hides "turn off your ad blocker" walls, so sites that detect the blocker
         // stop nagging. Its combined text is built by the EasyList project and has no copy on GitHub to fall back to.
         FilterList("anti-adblock", "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt", "standard", true, null, 1_200),
@@ -56,14 +70,14 @@ object FilterCatalog {
     )
 
     /**
-     * The lists whose rules may inject a scriptlet that needs the trusted permission: the five uBlock Origin lists Maglev
-     * ships, by id. A list the user adds, or any list under another id, never gets it. These five are fetched at run time
+     * The lists whose rules may inject a scriptlet that needs the trusted permission: the six uBlock Origin lists Maglev
+     * ships, by id. A list the user adds, or any list under another id, never gets it. These six are fetched at run time
      * from uBO's own hosts over HTTPS and are not pinned, so whoever controls those hosts controls their rules. What
      * limits the damage is the build: it converts only a reviewed allowlist of privileged scriptlets (cookies, storage
      * items, JSON constants, clicks), none of which can add markup or script or rewrite a response
      * (`TRUSTED_ALLOWED` in scripts/build-filter-resources.js).
      */
-    val trustedIds: Set<String> = setOf("ubo-filters", "ubo-privacy", "ubo-badware", "ubo-unbreak", "ubo-quick-fixes")
+    val trustedIds: Set<String> = setOf("ubo-filters", "ubo-privacy", "ubo-badware", "ubo-unbreak", "ubo-quick-fixes", "ubo-annoyances")
 
     /** A catalog list's id: `ubo:` and uBlock Origin's id lower-cased. The prefix is what keeps it apart from every id above. */
     private val CATALOG_ID = Regex("^ubo:[a-z0-9_-]{1,64}$")
@@ -76,7 +90,7 @@ object FilterCatalog {
 
     /**
      * A list from uBlock Origin's catalog, which the user switched on: downloaded on the phone, never shipped. Never
-     * trusted ([trustedIds] holds five fixed ids and none starts with `ubo:`), so its rules can't inject a privileged
+     * trusted ([trustedIds] holds six fixed ids and none starts with `ubo:`), so its rules can't inject a privileged
      * scriptlet. Null when the id isn't of the catalog's shape, or the address isn't https on a public host, or the format is unknown.
      */
     fun catalog(id: String, url: String, format: String): FilterList? {
@@ -116,7 +130,7 @@ object FilterCatalog {
     val bundledIds: Set<String> = builtIn.filter { it.bundled }.map { it.id }.toSet()
 
     /** Lists the blocked page names first when several hold a rule for the same address: the most specific reason. */
-    val reasonOrder: List<String> = listOf("ubo-badware", "easyprivacy", "ubo-privacy", "easylist", "ubo-filters", "ubo-quick-fixes", "ubo-unbreak", "anti-adblock", "maglev-fixes", "hagezi-pro", "stevenblack")
+    val reasonOrder: List<String> = listOf("ubo-badware", "ubo-privacy", "easyprivacy", "ubo-filters", "ubo-annoyances", "ubo-quick-fixes", "ubo-unbreak", "adguard-base", "brave-firstparty", "brave-unbreak", "easylist", "anti-adblock", "maglev-fixes", "hagezi-pro", "stevenblack")
 
     /** The fewest rules a list address added before 1.4 may have: these were hosts files, often short. */
     private const val CUSTOM_FLOOR = 10

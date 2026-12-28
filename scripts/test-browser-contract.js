@@ -296,9 +296,9 @@ check('filter lists: functions, https only, atomic generations, 10 MB cap, 30 s 
   assert(/failed === 'load'/.test(read('app/settings/browser-blocklists.tsx')) && /l\.failed === 'load' && autoThisRun\.has/.test(read('utils/filters/index.ts')), 'the row shows it and Maglev does not switch it on again at every start');
 });
 
-check('the APK carries the ten filter lists, nine fetched at build time, one copied from the repo', () => {
+check('the APK carries the fourteen filter lists, thirteen fetched at build time, one copied from the repo', () => {
   const script = read('scripts/build-filter-lists.js');
-  for (const id of ['easylist', 'easyprivacy', 'ubo-filters', 'ubo-privacy', 'ubo-badware', 'ubo-unbreak', 'ubo-quick-fixes', 'anti-adblock', 'hagezi-pro', 'maglev-fixes']) {
+  for (const id of ['easylist', 'easyprivacy', 'ubo-filters', 'ubo-privacy', 'ubo-badware', 'ubo-unbreak', 'ubo-quick-fixes', 'ubo-annoyances', 'adguard-base', 'brave-firstparty', 'brave-unbreak', 'anti-adblock', 'hagezi-pro', 'maglev-fixes']) {
     assert(script.includes(`id: '${id}'`), `${id} not fetched`);
   }
   assert(read('.gitignore').includes('modules/maglev-engine/android/src/main/assets/filters/'), 'the fetched lists are not committed');
@@ -318,7 +318,7 @@ check('the APK carries pinned scriptlet and redirect resources, and only uBO\'s 
   const trusted = /val trustedIds: Set<String> = setOf\(([^)]*)\)/.exec(catalog);
   assert(trusted, 'FilterCatalog names its trusted ids');
   const ids = [...trusted[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]).sort().join(',');
-  assert(ids === ['ubo-badware', 'ubo-filters', 'ubo-privacy', 'ubo-quick-fixes', 'ubo-unbreak'].join(','), `only the five uBO lists are trusted, got ${ids}`);
+  assert(ids === ['ubo-annoyances', 'ubo-badware', 'ubo-filters', 'ubo-privacy', 'ubo-quick-fixes', 'ubo-unbreak'].join(','), `only the six uBO lists are trusted, got ${ids}`);
   assert(read(`${ENGINE}/android/src/main/java/com/maglev/engine/browser/filters/FilterStore.kt`).includes('"trusted", id in FilterCatalog.trustedIds'), 'compile marks them');
   // A list from uBlock Origin's catalog (a `ubo:` id) is downloaded on the phone and is never trusted.
   assert(!ids.includes('ubo:'), 'no catalog id is trusted');

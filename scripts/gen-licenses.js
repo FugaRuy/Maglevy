@@ -63,6 +63,8 @@ rows.push({ name: 'selectors', version: locked('selectors'), license: 'MPL-2.0',
 rows.push({ name: 'EasyList and EasyPrivacy', version: 'daily', license: 'GPL-3.0-or-later', url: 'https://easylist.to/' });
 rows.push({ name: 'Adblock Warning Removal List', version: 'daily', license: 'GPL-3.0-or-later', url: 'https://github.com/easylist/antiadblockfilters' });
 rows.push({ name: "uBlock Origin's filter lists", version: 'daily', license: 'GPL-3.0', url: 'https://github.com/uBlockOrigin/uAssets' });
+rows.push({ name: "AdGuard Base filter", version: 'daily', license: 'GPL-3.0', url: 'https://github.com/AdguardTeam/AdguardFilters' });
+rows.push({ name: "Brave's adblock-lists (first-party, unbreak)", version: 'daily', license: 'MPL-2.0', url: 'https://github.com/brave/adblock-lists' });
 // The redirect resources and scriptlets the APK carries (scripts/build-filter-resources.js, pinned in
 // scripts/filter-resources.lock.json): uBlock Origin's scriptlets and web accessible resources (GPL-3.0) and Brave's
 // adblock-resources (MPL-2.0).

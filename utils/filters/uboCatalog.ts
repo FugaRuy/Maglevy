@@ -36,6 +36,8 @@ const MAGLEV_EQUIVALENTS = new Set([
   'ublock-privacy',
   'ublock-unbreak',
   'ublock-quick-fixes',
+  'ublock-annoyances',
+  'adguard-generic',
 ]);
 
 /** One list of the catalog, as Settings and the download use it. */

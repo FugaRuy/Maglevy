@@ -22,7 +22,9 @@
  * Licences: EasyList and EasyPrivacy are GPL-3.0-or-later or CC BY-SA 3.0+ (taken under GPL-3.0,
  * https://easylist.to/pages/licence.html); so is the Adblock Warning Removal List, whose header points to that same
  * page (the EasyList repository's dual licence covers every file in github.com/easylist unless noted, and none is); uBlock Origin's lists are GPL-3.0
- * (https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE). Maglev is GPL-3.0.
+ * (https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE); AdGuard's filters are GPL-3.0
+ * (https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE); Brave's adblock-lists are MPL-2.0
+ * (https://github.com/brave/adblock-lists/blob/master/LICENSE), which allows combining with GPL-3.0. Maglev is GPL-3.0.
  */
 const fs = require('fs');
 const path = require('path');
@@ -41,6 +43,12 @@ const LISTS = [
   { id: 'ubo-badware', url: 'https://ublockorigin.github.io/uAssets/filters/badware.txt', gh: ['uBlockOrigin/uAssets', 'master', 'filters/badware.txt'], min: 1000 },
   { id: 'ubo-unbreak', url: 'https://ublockorigin.github.io/uAssets/filters/unbreak.txt', gh: ['uBlockOrigin/uAssets', 'master', 'filters/unbreak.txt'], min: 1000 },
   { id: 'ubo-quick-fixes', url: 'https://ublockorigin.github.io/uAssets/filters/quick-fixes.txt', gh: ['uBlockOrigin/uAssets', 'master', 'filters/quick-fixes.txt'], min: 100 },
+  { id: 'ubo-annoyances', url: 'https://ublockorigin.github.io/uAssets/filters/annoyances.txt', gh: ['uBlockOrigin/uAssets', 'master', 'filters/annoyances.txt'], min: 1500 },
+  // AdGuard's main list in its uBlock Origin flavour, and the GitHub copy AdGuard's registry keeps of it.
+  { id: 'adguard-base', url: 'https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt', gh: ['AdguardTeam/FiltersRegistry', 'master', 'platforms/extension/ublock/filters/2_without_easylist.txt'], min: 25000 },
+  // Brave Shields' own lists, made for adblock-rust.
+  { id: 'brave-firstparty', url: 'https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-firstparty.txt', gh: ['brave/adblock-lists', 'master', 'brave-lists/brave-firstparty.txt'], min: 1800 },
+  { id: 'brave-unbreak', url: 'https://raw.githubusercontent.com/brave/adblock-lists/master/brave-unbreak.txt', gh: ['brave/adblock-lists', 'master', 'brave-unbreak.txt'], min: 400 },
   // The combined Adblock Warning Removal List is built by the EasyList project and published only here, so there is no GitHub copy to fall back to.
   { id: 'anti-adblock', url: 'https://easylist-downloads.adblockplus.org/antiadblockfilters.txt', min: 1200 },
   { id: 'hagezi-pro', url: 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt', gh: ['hagezi/dns-blocklists', 'main', 'adblock/pro.txt'], min: 90000 },

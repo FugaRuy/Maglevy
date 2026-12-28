@@ -235,8 +235,17 @@ browser-links-in-group:
   summary: Puts a link that a tab opens into that tab's group.
   default: Off
   when: Turn it on if you keep your tabs in groups.
+browser-list-adguard-base:
+  summary: Blocks ads and ad walls with AdGuard's main list, alongside uBlock Origin's.
+  default: On
 browser-list-anti-adblock:
   summary: Turns off the “turn off your ad blocker” walls some sites show.
+  default: On
+browser-list-brave-firstparty:
+  summary: Blocks ads a site serves from its own address, which other lists let through.
+  default: On
+browser-list-brave-unbreak:
+  summary: Lets through what sites need when the stricter lists break them.
   default: On
 browser-list-easylist:
   summary: Blocks ads on most websites.
@@ -256,6 +265,9 @@ browser-list-stevenblack:
   summary: Adds a large hosts list of ad and malware addresses.
   default: Off
   when: Turn it on if you want extra coverage beyond the built-in lists.
+browser-list-ubo-annoyances:
+  summary: Hides floating and sticky ads, pop-overs and “allow notifications” prompts.
+  default: On
 browser-list-ubo-badware:
   summary: Blocks sites known for scams and malware.
   default: On
