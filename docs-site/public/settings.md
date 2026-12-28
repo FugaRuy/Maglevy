@@ -1,8 +1,8 @@
 # Maglev settings reference
 
-_Complete index of all 39 Settings screens and 245 options in Maglev for Android, with plain-English explanations and defaults._
+_Complete index of all 39 Settings screens and 249 options in Maglev for Android, with plain-English explanations and defaults._
 
-Use the search box at the top of the **Settings** tab in Maglev to jump directly to any option and highlight it. This page lists all 245 options across 39 screens.
+Use the search box at the top of the **Settings** tab in Maglev to jump directly to any option and highlight it. This page lists all 249 options across 39 screens.
 
 ## About
 
@@ -162,6 +162,10 @@ Use the search box at the top of the **Settings** tab in Maglev to jump directly
 | uBlock Origin quick fixes | Built in | Applies same-day fixes for sites that the other lists break. Default: On. |
 | Adblock Warning Removal List | Built in | Turns off the “turn off your ad blocker” walls some sites show. Default: On. |
 | Maglev fixes | Built in | Catches sign-in pop-ups and open-in-app banners that other lists miss. Default: On. |
+| uBlock Origin annoyances | Built in | Hides floating and sticky ads, pop-overs and “allow notifications” prompts. Default: On. |
+| AdGuard Base | Built in | Blocks ads and ad walls with AdGuard's main list, alongside uBlock Origin's. Default: On. |
+| Brave first-party | Built in | Blocks ads a site serves from its own address, which other lists let through. Default: On. |
+| Brave unbreak | Built in | Lets through what sites need when the stricter lists break them. Default: On. |
 | HaGeZi Pro: trackers and telemetry | Built in | Blocks tracking, telemetry and ad servers that DNS blockers catch. Default: On. |
 | StevenBlack hosts | Built in | Adds a large hosts list of ad and malware addresses. Default: Off. Turn it on if you want extra coverage beyond the built-in lists. |
 | Malware | Malware | The Malware group of uBlock Origin lists, for sites that spread scams, phishing and malicious downloads. |
